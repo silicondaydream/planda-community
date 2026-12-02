@@ -1,7 +1,7 @@
 node_modules
-dist
-build
-data
+/dist
+/build
+/data
 .wrangler
 .dev.vars
 .env
