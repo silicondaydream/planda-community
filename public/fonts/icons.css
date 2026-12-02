@@ -1,0 +1,10 @@
+/* Planda's icons: Material Symbols Rounded, only the icons the code uses
+   (scripts/icons.mjs builds the font; the list is icons.txt). Served from here so it's
+   small, and kept on the device for offline use (public/sw.js). */
+@font-face {
+  font-family: "Material Symbols Rounded";
+  font-style: normal;
+  font-weight: 300 600;
+  font-display: block;
+  src: url("/fonts/material-symbols-rounded.woff2") format("woff2");
+}

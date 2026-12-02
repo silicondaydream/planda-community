@@ -1,0 +1,174 @@
+/*
+ * The component kit (kit.tsx): shadcn/ui's anatomy in Planda's look. Colors come from
+ * tokens.css and theme.css (--accent, --ink…, --brand-grad), so every
+ * component takes the app's palette; sizes and corners from constants.css.
+ *
+ * Controls are 44px tall by default (touch first), 36 small, 52 large. Every control
+ * has the same states: hover, pressed, keyboard focus (a ring in the accent),
+ * disabled (half strength) and busy.
+ */
+
+:root {
+  --ui-ring: color-mix(in srgb, var(--accent) 45%, transparent);
+  --ui-shadow: 0 0 0 1px var(--sep), 0 10px 24px -18px rgba(21, 20, 26, 0.35);
+  --ui-pop-shadow: 0 0 0 1px var(--sep), 0 18px 40px -14px rgba(21, 20, 26, 0.35);
+  --ui-control: 44px;
+}
+
+/* ---------- Button ---------- */
+
+.ui-btn {
+  position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px; flex: none;
+  height: var(--ui-control); padding: 0 18px; border: 0; border-radius: var(--r-round);
+  font: inherit; font-size: 15px; font-weight: 650; line-height: 1; white-space: nowrap; text-decoration: none; cursor: pointer;
+  transition: background-color var(--dur-2) ease, color var(--dur-2) ease, box-shadow var(--dur-2) ease, transform var(--dur-1) ease, filter var(--dur-2) ease;
+}
+.ui-btn:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--ui-ring); }
+.ui-btn:active:not(:disabled) { transform: scale(0.97); }
+.ui-btn:disabled, .ui-btn[aria-disabled="true"] { opacity: 0.5; cursor: default; pointer-events: none; }
+.ui-btn.primary {
+  color: var(--on-accent);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 82%, #fff), var(--accent) 60%);
+  box-shadow: 0 8px 18px -10px color-mix(in srgb, var(--accent) 80%, transparent);
+}
+.ui-btn.primary:hover { filter: brightness(1.05); }
+.ui-btn.primary:focus-visible { box-shadow: 0 0 0 3px var(--ui-ring), 0 8px 18px -10px color-mix(in srgb, var(--accent) 80%, transparent); }
+.ui-btn.secondary { color: var(--ink); background: var(--fill); }
+.ui-btn.secondary:hover { background: color-mix(in srgb, var(--fill) 80%, var(--ink) 7%); }
+.ui-btn.outline { color: var(--ink); background: var(--card); box-shadow: inset 0 0 0 1px var(--sep), 0 1px 2px rgba(21, 20, 26, 0.04); }
+.ui-btn.outline:hover { background: var(--fill); }
+.ui-btn.outline:focus-visible { box-shadow: inset 0 0 0 1px var(--sep), 0 0 0 3px var(--ui-ring); }
+.ui-btn.ghost { color: var(--ink); background: transparent; }
+.ui-btn.ghost:hover { background: var(--fill); }
+.ui-btn.destructive { color: #fff; background: var(--danger); }
+.ui-btn.destructive:hover { filter: brightness(1.05); }
+.ui-btn.link { height: auto; padding: 2px 0; border-radius: var(--r-xs); color: var(--accent); background: none; font-weight: 600; }
+.ui-btn.link:hover { text-decoration: underline; text-underline-offset: 3px; }
+.ui-btn.sm { height: 36px; padding: 0 14px; font-size: 14px; gap: 6px; }
+.ui-btn.lg { height: 52px; padding: 0 24px; font-size: 16px; }
+.ui-btn.icon { width: var(--ui-control); padding: 0; }
+.ui-btn.icon-sm { width: 36px; height: 36px; padding: 0; }
+.ui-btn.block { display: flex; width: 100%; }
+.ui-spin { width: 16px; height: 16px; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; }
+@media (prefers-reduced-motion: no-preference) { .ui-spin { animation: ui-spin 0.7s linear infinite; } }
+@keyframes ui-spin { to { transform: rotate(360deg); } }
+
+/* Toggle: a button that stays on (filters). */
+.ui-toggle {
+  display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px; border-radius: var(--r-round);
+  font: inherit; font-size: 14px; font-weight: 600; color: var(--ink2); background: var(--fill);
+  transition: background-color var(--dur-2) ease, color var(--dur-2) ease;
+}
+.ui-toggle.sm { height: 32px; padding: 0 12px; font-size: 13px; }
+.ui-toggle:hover { color: var(--ink); }
+.ui-toggle.on { color: var(--on-accent); background: var(--accent); }
+.ui-toggle:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--ui-ring); }
+
+/* ---------- Badge ---------- */
+
+.ui-badge {
+  display: inline-flex; align-items: center; gap: 4px; height: 22px; padding: 0 9px; border-radius: var(--r-round);
+  font-size: 12px; font-weight: 650; line-height: 1; white-space: nowrap; color: var(--on-accent); background: var(--accent);
+}
+.ui-badge.secondary { color: var(--ink2); background: var(--fill); }
+.ui-badge.outline { color: var(--ink2); background: transparent; box-shadow: inset 0 0 0 1px var(--sep); }
+.ui-badge.success { color: var(--okfg); background: var(--okbg); }
+.ui-badge.warning { color: var(--bizfg); background: var(--bizbg); }
+.ui-badge.destructive { color: #fff; background: var(--danger); }
+
+/* ---------- Card ---------- */
+
+.ui-card { position: relative; display: flex; flex-direction: column; gap: 18px; padding: 20px 0; border-radius: 22px; background: var(--card); box-shadow: var(--ui-shadow); }
+.ui-card-header { position: relative; display: flex; flex-direction: column; gap: 4px; padding: 0 20px; }
+.ui-card-header:has(.ui-card-action) { padding-right: 96px; }
+.ui-card-title { margin: 0; font-family: var(--fh); font-size: 17px; font-weight: 700; line-height: 1.25; color: var(--ink); }
+.ui-card-desc { margin: 0; font-size: 14px; color: var(--ink3); }
+.ui-card-action { position: absolute; top: 0; right: 20px; display: flex; align-items: center; gap: 6px; }
+.ui-card-content { display: flex; flex-direction: column; gap: 10px; padding: 0 20px; }
+.ui-card-footer { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; padding: 14px 20px 0; border-top: 1px solid var(--sep); }
+
+/* ---------- fields ---------- */
+
+.ui-field { display: flex; flex-direction: column; gap: 7px; }
+.ui-label { font-size: 14px; font-weight: 600; color: var(--ink); }
+.ui-help { font-size: 13px; color: var(--ink3); }
+.ui-help.error { color: var(--danger); }
+.ui-input {
+  width: 100%; min-height: var(--ui-control); padding: 0 14px; border: 0; border-radius: var(--r-xl); outline: none; appearance: none;
+  font: inherit; font-size: 16px; color: var(--ink); background: var(--fill);
+  transition: box-shadow var(--dur-2) ease, background-color var(--dur-2) ease;
+}
+.ui-input::placeholder { color: var(--ink3); }
+.ui-input:focus-visible { background: var(--card); box-shadow: 0 0 0 2px var(--accent), 0 0 0 5px color-mix(in srgb, var(--accent) 18%, transparent); }
+.ui-field.invalid .ui-input { box-shadow: 0 0 0 2px var(--danger); }
+.ui-input:disabled { opacity: 0.5; }
+.ui-textarea { min-height: 96px; padding: 12px 14px; resize: vertical; line-height: 1.45; }
+.ui-select { position: relative; display: block; }
+.ui-select .ui-input { padding-right: 38px; cursor: pointer; }
+.ui-select > .ms { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); color: var(--ink3); pointer-events: none; }
+
+/* Checkbox: square, or round for to-dos. */
+.ui-check { flex: none; position: relative; display: grid; place-items: center; width: 20px; height: 20px; padding: 0; border-radius: 6px; color: #fff; background: transparent; box-shadow: inset 0 0 0 2px var(--fixed2); transition: background-color var(--dur-2) ease, box-shadow var(--dur-2) ease; }
+.ui-check.round { width: 22px; height: 22px; border-radius: 50%; }
+.ui-check.on { background: var(--okfg); box-shadow: none; }
+.ui-check:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--fixed2), 0 0 0 3px var(--ui-ring); }
+
+/* ---------- list items ---------- */
+
+.ui-list { display: flex; flex-direction: column; border-radius: 18px; background: var(--card); box-shadow: var(--ui-shadow); overflow: hidden; }
+.ui-item { display: flex; align-items: center; gap: 12px; min-height: 58px; padding: 8px 14px; }
+.ui-item + .ui-item { border-top: 1px solid var(--sep); }
+.ui-item-main { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; padding: 0; text-align: left; font: inherit; color: inherit; background: none; }
+button.ui-item-main { cursor: pointer; }
+.ui-item:has(button.ui-item-main:hover) { background: color-mix(in srgb, var(--fill) 60%, transparent); }
+.ui-item-content { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.ui-item-title { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ui-item-desc { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 13px; color: var(--ink3); }
+.ui-item-end { flex: none; display: flex; align-items: center; gap: 8px; font-weight: 650; font-variant-numeric: tabular-nums; }
+.ui-tile { flex: none; display: grid; place-items: center; border-radius: 10px; color: #fff; background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 70%, #fff), var(--accent)); }
+
+/* ---------- feedback ---------- */
+
+.ui-alert { display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border-radius: 16px; font-size: 14px; color: var(--ink); background: var(--fill); }
+.ui-alert > .ms { flex: none; margin-top: 1px; }
+.ui-alert-body { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.ui-alert-title { font-weight: 650; }
+.ui-alert-text { color: var(--ink2); }
+.ui-alert.info > .ms { color: var(--accent); }
+.ui-alert.success { background: var(--okbg); }
+.ui-alert.success > .ms, .ui-alert.success .ui-alert-title { color: var(--okfg); }
+.ui-alert.warning { background: var(--bizbg); }
+.ui-alert.warning > .ms, .ui-alert.warning .ui-alert-title { color: var(--bizfg); }
+.ui-alert.destructive { background: color-mix(in srgb, var(--danger) 12%, transparent); }
+.ui-alert.destructive > .ms, .ui-alert.destructive .ui-alert-title { color: var(--danger); }
+
+.ui-avatar { flex: none; display: inline-grid; place-items: center; border-radius: 50%; font-weight: 700; color: #fff; box-shadow: 0 0 0 2px var(--card); }
+.ui-avatar.more { font-size: 11px; color: var(--ink2); background: var(--fill); }
+.ui-avatars { display: inline-flex; }
+.ui-avatars .ui-avatar + .ui-avatar { margin-left: -5px; }
+
+.ui-tip { position: relative; display: inline-flex; }
+.ui-tip-text {
+  position: absolute; bottom: calc(100% + 8px); left: 50%; z-index: var(--z-pop); transform: translate(-50%, 4px);
+  padding: 6px 10px; border-radius: 10px; font-size: 12px; font-weight: 600; line-height: 1.3; white-space: nowrap; color: #fff; background: #1c1b22;
+  opacity: 0; pointer-events: none; transition: opacity var(--dur-2) ease, transform var(--dur-2) ease;
+}
+.ui-tip:hover > .ui-tip-text, .ui-tip:focus-within > .ui-tip-text { opacity: 1; transform: translate(-50%, 0); }
+
+.ui-skeleton { display: block; border-radius: 8px; background: var(--fill); }
+.ui-skeleton.round { border-radius: 50%; flex: none; }
+@media (prefers-reduced-motion: no-preference) { .ui-skeleton { animation: ui-pulse 1.6s ease-in-out infinite; } }
+@keyframes ui-pulse { 50% { opacity: 0.5; } }
+
+.ui-progress { height: 8px; border-radius: var(--r-round); background: var(--track); overflow: hidden; }
+.ui-progress > span { display: block; height: 100%; border-radius: inherit; background: var(--brand-grad); transition: width var(--dur-3) var(--ease-out); }
+
+.ui-kbd { display: inline-flex; align-items: center; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 6px; font: inherit; font-size: 12px; font-weight: 600; color: var(--ink2); background: var(--fill); box-shadow: inset 0 -1px 0 var(--sep); }
+
+/* Touch screens: small controls still get a 44 px target. */
+@media (pointer: coarse) {
+  .ui-btn.sm, .ui-btn.icon-sm, .ui-btn.link, .ui-toggle, .ui-check { position: relative; }
+  :is(.ui-btn.sm, .ui-btn.icon-sm, .ui-btn.link, .ui-toggle, .ui-check)::after {
+    content: ""; position: absolute; left: 50%; top: 50%; width: max(100%, 44px); height: max(100%, 44px); transform: translate(-50%, -50%);
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "name": "planda",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A calm, self-hosted notes, pages and to-do app. Notion-ish, for one person.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && npm run build:server",
+    "build:server": "esbuild server/node.ts --bundle --platform=node --format=esm --target=node20 --outfile=build/server.mjs --log-level=warning",
+    "start": "node build/server.mjs",
+    "check": "tsc -p tsconfig.json && tsc -p tsconfig.worker.json",
+    "test": "vitest run",
+    "cf:dev": "npm run build && wrangler dev",
+    "deploy": "npm run build && wrangler deploy"
+  },
+  "dependencies": {
+    "@tiptap/core": "^3.35.1",
+    "@tiptap/extensions": "^3.35.1",
+    "@tiptap/pm": "^3.35.1",
+    "preact": "^11.2.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261129.1",
+    "@types/node": "^22.19.0",
+    "esbuild": "^0.28.2",
+    "typescript": "^6.0.3",
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.170.0"
+  }
+}

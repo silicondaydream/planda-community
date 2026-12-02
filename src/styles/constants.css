@@ -1,0 +1,49 @@
+/*
+ * The constants every part of Planda shares. Colors and type change with the theme, so
+ * they live in the theme files (src/shared/tokens.css, src/app/theme.css); these do not.
+ */
+
+:root {
+  /* Corners, smallest to largest. */
+  --r-xs: 6px;
+  --r-sm: 8px;
+  --r-md: 10px;
+  --r-lg: 12px;
+  --r-xl: 14px;
+  --r-2xl: 18px;
+  --r-round: 999px;
+
+  /* Motion: how long, and how it settles. Less motion (a11y.css) turns them all off. */
+  --dur-1: 0.1s;
+  --dur-2: 0.15s;
+  --dur-3: 0.2s;
+  --ease-out: cubic-bezier(0.2, 0.9, 0.25, 1);
+
+  /* Emoji as pictures, in every system's own color emoji. */
+  --font-emoji: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", "Twemoji Mozilla", sans-serif;
+
+  /* Layers, bottom to top: the tab bar and + button, sheets, menus and popovers (and the
+     lock screen), the Apps menu over everything. */
+  --z-bar: 20;
+  --z-sheet: 40;
+  --z-pop: 60;
+  --z-top: 70;
+}
+
+/*
+ * Screen sizes. Media queries can't read custom properties, so these are written out
+ * where they're used; src/data/breakpoints.ts holds the same numbers for scripts, and
+ * a test (src/data/breakpoints.test.ts) keeps every stylesheet on this scale. Mobile
+ * first: style the phone, then add from a size up (min-width), or below one with
+ * max-width at that size less 1px.
+ *
+ *   xs    0 – 479   phones
+ *   sm  480 – 767   big phones, small tablets standing up
+ *   md  768 – 1023  tablets (the sidebar appears)
+ *   lg 1024 – 1279  laptops, tablets lying down
+ *   xl 1280 – 1535  desktops
+ *   xxl 1536 and up wide screens
+ *
+ * A width under xs (max-width: 359px, the narrowest phones) is allowed for squeezing
+ * a row onto them.
+ */

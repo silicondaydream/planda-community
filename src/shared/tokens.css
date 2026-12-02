@@ -1,0 +1,130 @@
+/*
+ * Style constants: the neutrals, type, series colors and dark mode. Planda's own brand
+ * slots (--brand-*, --accent, --plum) are set in src/app/theme.css, after this file.
+ *
+ * Light/dark: follows the system unless <html data-theme="light|dark"> says otherwise
+ * (Settings → Appearance, stored as "planda:theme" on this device).
+ */
+
+:root {
+  --fh: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Helvetica, sans-serif;
+  --fb: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Helvetica, sans-serif;
+
+  --bg: #f9f9fb;
+  --card: #ffffff;
+  --seg: #ffffff;
+  --ink: #15141a;
+  --ink2: #5b5b66;
+  --ink3: #6c6c7b;
+  --track: #e6e6eb;
+  --sep: #e6e6eb;
+  --fill: #f0f0f4;
+  --bar: rgba(249, 249, 251, 0.86);
+  --desk: #ededf0;
+  --dot: rgba(21, 20, 26, 0.09);
+  --bizbg: rgba(255, 113, 57, 0.14);
+  --bizfg: #b83a0e;
+  --okbg: rgba(42, 195, 162, 0.14);
+  --okfg: #0e7a62;
+  --free: #ff7139;
+  --accent: #d2410f;
+  --danger: #d63a2f;
+  --fixed1: #6e6e80;
+  --fixed2: #a9a9b8;
+  /* Dark purple for the thick neobrutalist borders (hero card, + button). */
+  --plum: #321c64;
+  --edge: var(--plum);
+  /*
+   * Brand slots: src/app/theme.css sets these (these are only defaults). The second half of the wordmark, the active tab, the + button,
+   * the splash and lock-screen backdrop.
+   */
+  --brand-grad: linear-gradient(100deg, #ff9640, #ff3647);
+  --brand-fab: linear-gradient(135deg, #ffd23f, #ff7139 35%, #ff3647 65%, #7a5af8);
+  --brand-deep: #20123a;
+  --brand-glow: rgba(255, 113, 57, 0.28);
+  --brand-toast: #ff9640;
+  /* Art in the lock screen's corner (phones / wider), or none. */
+  --lock-art: none;
+  --lock-art-wide: none;
+
+  /* Series colors — validated for CVD separation in this mode. */
+  --c-blue: #0090ed;
+  --c-violet: #9059ff;
+  --c-teal: #2ac3a2;
+  --c-cyan: #00b3f4;
+  --c-amber: #e89b1a;
+  --c-red: #ff3647;
+  --c-magenta: #e31587;
+  --c-orange: #ff7139;
+
+  /* Words on the accent (a primary button, a chosen chip): white in light, dark in dark. */
+  --on-accent: #ffffff;
+
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-t: env(safe-area-inset-top, 0px);
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #15133a;
+    --card: #221f4d;
+    --seg: #4a4585;
+    --ink: #fbfbfe;
+    --ink2: #c3c0e0;
+    --ink3: #8d89b8;
+    --track: #332f66;
+    --sep: rgba(255, 255, 255, 0.1);
+    --fill: rgba(255, 255, 255, 0.08);
+    --bar: rgba(28, 25, 66, 0.86);
+    --desk: #0c0b26;
+    --dot: rgba(190, 180, 255, 0.12);
+    --bizbg: rgba(255, 113, 57, 0.2);
+    --bizfg: #ffbd4f;
+    --okbg: rgba(42, 195, 162, 0.18);
+    --okfg: #54ffbd;
+    --accent: #ff9640;
+    --danger: #ff6b5e;
+    --fixed1: #8d89b8;
+    --fixed2: #5b5799;
+    --c-teal: #1e9e84;
+    --c-amber: #c2800e;
+    --c-cyan: #0f9bd4;
+    --c-orange: #ee5a22;
+    --free: #ee5a22;
+    --edge: var(--ink);
+    --on-accent: #14121f;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #15133a;
+  --card: #221f4d;
+  --seg: #4a4585;
+  --ink: #fbfbfe;
+  --ink2: #c3c0e0;
+  --ink3: #8d89b8;
+  --track: #332f66;
+  --sep: rgba(255, 255, 255, 0.1);
+  --fill: rgba(255, 255, 255, 0.08);
+  --bar: rgba(28, 25, 66, 0.86);
+  --desk: #0c0b26;
+  --dot: rgba(190, 180, 255, 0.12);
+  --bizbg: rgba(255, 113, 57, 0.2);
+  --bizfg: #ffbd4f;
+  --okbg: rgba(42, 195, 162, 0.18);
+  --okfg: #54ffbd;
+  --accent: #ff9640;
+  --danger: #ff6b5e;
+  --fixed1: #8d89b8;
+  --fixed2: #5b5799;
+  --c-teal: #1e9e84;
+  --c-amber: #c2800e;
+  --c-cyan: #0f9bd4;
+  --c-orange: #ee5a22;
+  --free: #ee5a22;
+  --edge: var(--ink);
+  --on-accent: #14121f;
+  color-scheme: dark;
+}

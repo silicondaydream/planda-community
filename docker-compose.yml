@@ -1,0 +1,12 @@
+services:
+  planda:
+    build: .
+    container_name: planda
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      # Optional. Without a password, anyone who can reach the port can use Planda.
+      PLANDA_PASSWORD: ${PLANDA_PASSWORD:-}
+    volumes:
+      - ./data:/data
